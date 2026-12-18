@@ -15,13 +15,31 @@ An open-source molecular workbench that connects a 2D sketch to real calculation
 - **Compare** — inspect 3D conformers and rank calculated relative energies.
 - **Keep your work** — export XYZ, SDF, JSON and CSV.
 
-### Run locally
+<details>
+<summary><strong>Try it with butane in three steps</strong></summary>
+
+1. Create a molecule from SMILES `CCCC` and select **Conformer search** with MMFF94.
+2. Inspect the lowest-energy structure. Move the temperature slider from 298.15 K to 500 K and watch the weights change.
+3. Choose **Export ranking** to save the temperature and weights as fractions in CSV.
+
+The weights describe the sampled force-field energies only. [Read the assumptions](docs/METHODS.md#energy-weights).
+
+</details>
+
+### Run from source
 
 With Python 3.12+ and Node.js 22+, from the project folder:
 
 ```bash
 python3 launch.py
 ```
+
+<details>
+<summary><strong>How do I verify the calculations?</strong></summary>
+
+Run `python examples/run_examples.py` with the workbench running. It checks water vibrations and charge balance, ethanol optimization and the ordering of butane conformers. [Example inputs and reference results](examples/README.md).
+
+</details>
 
 ### Host your own free demo
 
