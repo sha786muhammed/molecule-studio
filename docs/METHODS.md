@@ -10,3 +10,17 @@
 
 
 See [third-party notices](../THIRD_PARTY.md) for scientific software credits. Hosted demo limits are lower; see [deployment](DEPLOYMENT.md).
+
+## Energy weights
+
+For each distinct retained geometry the ranking uses a factor
+`exp(−(Eᵢ − E_min)/(RT))`, divided by the sum of all factors at the chosen
+temperature. Energies are in kcal/mol and R is 8.31446261815324 / 4184
+kcal/(mol K). Subtracting the minimum keeps the largest factor at one.
+The CSV records the fractional weights at the selected temperature.
+
+Each geometry counts once. Search frequency does not supply degeneracy.
+The input is potential energy, with no vibrational, entropic or solvent
+correction. Use this to explore sensitivity to an energy difference.
+Equilibrium populations would require appropriate free energies and
+adequate sampling. Changing temperature does not rerun optimization.

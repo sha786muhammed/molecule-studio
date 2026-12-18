@@ -10,6 +10,14 @@ class ChemistryTests(unittest.TestCase):
         self.assertEqual(len(m['atoms']), 9)
         self.assertEqual(m['descriptors']['hbd'], 1)
 
+    def test_import_requires_a_single_record(self):
+        with self.assertRaisesRegex(ValueError, 'one SMILES'):
+            prepare_molecule('CCO\nCCC', 'smiles')
+        block = prepare_molecule('CCO')['molblock']
+        with self.assertRaisesRegex(ValueError, 'one structure'):
+            prepare_molecule(block + '$$$$\n' + block, 'sdf')
+        self.assertEqual(prepare_molecule('\ufeff' + block + '$$$$\n', 'sdf')['formula'], 'C2H6O')
+
     def test_invalid_smiles_is_rejected(self):
         with self.assertRaises(ValueError): prepare_molecule('not a molecule', 'smiles', 'Invalid')
 

@@ -16,8 +16,16 @@ def xyz_text(atoms, comment='Molecule Studio; coordinates in angstrom'):
 
 def prepare_molecule(content, kind='smiles', name='Untitled molecule'):
     if len(content)>1_000_000: raise ValueError('Structure file must be smaller than 1 MB.')
-    if kind=='smiles': mol=Chem.MolFromSmiles(content.strip())
-    elif kind in ('mol','sdf'): mol=Chem.MolFromMolBlock(content.split('$$$$')[0],removeHs=False)
+    content = content.removeprefix('\ufeff')
+    if kind=='smiles':
+        if len(content.strip().splitlines()) > 1:
+            raise ValueError('Provide one SMILES record at a time.')
+        mol=Chem.MolFromSmiles(content.strip())
+    elif kind in ('mol','sdf'):
+        record, _, extra = content.partition('$$$$')
+        if extra.strip():
+            raise ValueError('Choose one structure from the file before importing.')
+        mol=Chem.MolFromMolBlock(record,removeHs=False)
     elif kind=='xyz':
         mol=Chem.MolFromXYZBlock(content)
         if mol is not None:
