@@ -20,3 +20,21 @@ uploads/
 *.key
 *.p12
 *.pfx
+
+# Local credentials and private data
+.envrc
+.netrc
+.pypirc
+.npmrc
+*.jks
+*.kdbx
+id_rsa
+id_ed25519
+credentials.json
+service-account*.json
+.aws/
+.ssh/
+*.db
+.dev.vars
+.dev.vars.*
+.wrangler/
