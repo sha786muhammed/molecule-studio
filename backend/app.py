@@ -10,7 +10,7 @@ from pydantic import BaseModel, Field
 from typing import Literal
 from backend import storage as store
 from backend.chemistry import prepare_molecule,run_calculation,validate_settings
-app=FastAPI(title='Molecule Studio API',version='0.1.0')
+app=FastAPI(title='Molecule Studio API',version='0.1.0',openapi_url=None)
 pool=ThreadPoolExecutor(max_workers=1)
 demo_slots=BoundedSemaphore(3)
 def is_demo(): return os.environ.get('STUDIO_DEMO')=='1'
@@ -109,7 +109,7 @@ def execute(identifier):
     try:
         def progress(step,energy,unit): j.update(step=step,current_energy=energy,energy_unit=unit); store.save('job',j)
         r=run_calculation(j['molecule'],j['settings'],progress); j.update(result=r,status='completed' if r['converged'] else 'unconverged')
-    except Exception as e: j.update(status='failed',error=str(e))
+    except Exception: j.update(status='failed',error='Calculation failed. Check the structure and calculation settings.')
     store.save('job',j)
 @app.post('/api/jobs')
 def add_job(body:JobInput):
